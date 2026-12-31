@@ -1,0 +1,47 @@
+# Global batch, both GPUs combined
+batch: 64
+size: 512
+seed: 2026
+weight_decay: 0.0005
+warmup_epochs: 3
+warmup_momentum: 0.8
+main:
+  epochs: 271
+  schedule: 300
+  mosaic: 1.0
+  lr0: 0.01
+  lrf: 0.01
+  # Full-data optimizer=auto chooses SGD and sets warmup_bias_lr to zero.
+  momentum: 0.9
+  warmup_bias_lr: 0.0
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  # TFLM
+  frsiou: true
+  frsiou_lambda: 0.3
+  frsiou_alpha: 1.0
+  frsiou_nu: 0.8
+  frsiou_history: 5
+  frsiou_min_sem_weight: 0.05
+  # GARR
+  geometry_refinement: true
+  geometry_refinement_start: 10
+  geometry_refinement_end: 20
+  geometry_refinement_pixel_sigma: 1.0
+  geometry_refinement_shape_weight: 0.25
+  geometry_refinement_beta: 1.0
+  geometry_refinement_weight: 0.25
+refine:
+  epochs: 29
+  schedule: 29
+  mosaic: 0.0
+  lr0: 0.0007
+  lrf: 0.2
+  momentum: 0.937
+  warmup_bias_lr: 0.0007
+  box: 8.0
+  cls: 0.5
+  dfl: 1.7
+  frsiou: false
+  geometry_refinement: false
